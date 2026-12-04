@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="IST 782 ePortfolio of Tanay Pratap Singh, M.S. Applied Data Science, Syracuse University.">
+<title>Tanay Pratap Singh ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap">
+<style>
+/* Layout: a sticky top bar (name left, sections right); every page opens with a full width
+   grey header band, then full width content bands inside an 80rem container; black footer.
+   Black text throughout, faint neutral surfaces, EB Garamond only, no italics. */
+:root {
+  --bg: #F9F9F6; --band: #F1F1EC; --card: #FDFDFB; --line: #E1E1DA; --ink: #000000;
+  --hover: #EAEAE3; --foot: #000000; --foot-ink: #F9F9F6;
+  --fs-s: 1rem; --fs-b: 1.125rem; --fs-h3: 1.25rem; --fs-m: 1.375rem; --fs-l: 1.625rem; --fs-xl: 2rem;
+  --serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  color-scheme: light;
+}
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--serif); font-size: var(--fs-b); line-height: 1.65;
+  font-feature-settings: "kern", "liga", "onum"; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg); }
+em, i { font-style: normal; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, [role="link"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.container { max-width: 80rem; margin: 0 auto;
+  padding-left: max(var(--pad), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--line); }
+.topbar .container { display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem 2rem; flex-wrap: wrap; padding-block: .9rem; }
+.brand { font-size: var(--fs-h3); font-weight: 600; text-decoration: none; letter-spacing: .005em; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; }
+nav a { text-decoration: none; font-size: var(--fs-b); padding: .2rem 0; }
+nav a:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+nav a[aria-current="page"] { font-weight: 600; }
+.hero { background: var(--band); border-bottom: 1px solid var(--line); }
+.hero .container { padding-block: clamp(2.75rem, 6vw, 4.75rem) clamp(2.25rem, 5vw, 3.75rem); }
+.hero h1 { font-size: var(--fs-xl); line-height: 1.1; font-weight: 500; margin: 0 0 1rem;
+  letter-spacing: -.005em; text-wrap: balance; }
+.hero p { margin: 0; max-width: 52rem; }
+.hero .lede p { font-size: var(--fs-m); line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn { display: inline-block; text-decoration: none; font-size: var(--fs-b); line-height: 1;
+  padding: .85rem 1.4rem; border-radius: 999px; border: 1px solid var(--ink);
+  background: var(--ink); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:hover { background: var(--bg); color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); }
+.band .container { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.band.alt { background: var(--band); border-block: 1px solid var(--line); }
+section h2 { font-size: var(--fs-l); font-weight: 500; line-height: 1.2; margin: 0 0 1.25rem; text-wrap: balance; }
+.prose h2 { margin-top: 2.5rem; }
+.prose > h2:first-child, .aside > h2:first-child { margin-top: 0; }
+section h3 { font-size: var(--fs-h3); font-weight: 600; margin: 1.75rem 0 .35rem; }
+section h1, section h2, section h3 { text-align: left; }
+p, li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.2rem; }
+li { margin-bottom: .45rem; padding-left: .2rem; }
+li::marker { color: var(--ink); }
+strong { font-weight: 600; }
+.split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.prose { min-width: 0; }
+.aside { min-width: 0; background: var(--band); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.5rem 1.6rem; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 5.5rem); }
+.aside h2 { font-size: var(--fs-h3); margin: 1.5rem 0 .5rem; }
+.label { font-weight: 600; margin: 0 0 .6rem; }
+.toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
+.toc li { padding: 0; margin: 0; text-align: left; }
+.toc button { font: inherit; color: var(--ink); background: none; border: 0; text-align: left;
+  width: 100%; padding: .35rem .6rem; border-radius: 8px; cursor: pointer; line-height: 1.3; }
+.toc button:hover { background: var(--hover); }
+.takeaways, .goals, .index { display: grid; gap: 1.25rem; }
+.takeaways { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; }
+.takeaways p { margin: 0; padding-top: .9rem; border-top: 1px solid var(--ink); line-height: 1.55; min-width: 0; }
+.index { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.index p { display: flex; flex-direction: column; margin: 0; background: var(--card);
+  border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem 1.6rem 1.4rem;
+  cursor: pointer; min-width: 0; }
+.band.alt .index p { background: var(--bg); }
+.index p strong { display: block; font-size: var(--fs-l); font-weight: 500; line-height: 1.15;
+  margin-bottom: .6rem; text-align: left; }
+.index p::after { content: "Open the project"; margin-top: auto; padding-top: 1rem;
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.index p:hover { border-color: var(--ink); }
+.goals { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.75rem 2.5rem; }
+.goals p { position: relative; margin: 0; padding: .9rem 0 0 2.25rem; border-top: 1px solid var(--line);
+  line-height: 1.55; min-width: 0; }
+.goals p strong { display: block; font-size: var(--fs-h3); font-weight: 600; margin-bottom: .2rem; }
+.goals p strong:first-child { position: absolute; left: 0; top: .65rem; font-size: var(--fs-l);
+  font-weight: 500; line-height: 1; font-feature-settings: "lnum"; }
+#blog .prose > p:first-child::first-letter { float: left; font-size: 3.2em; line-height: .82;
+  padding: .06em .1em 0 0; }
+.table { overflow-x: auto; margin: .5rem 0 1rem; border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-s); }
+th, td { text-align: left; padding: .6rem .9rem .6rem 0; vertical-align: top;
+  font-variant-numeric: lining-nums tabular-nums; }
+th { font-weight: 600; border-bottom: 1px solid var(--line); }
+tbody tr + tr td { border-top: 1px solid var(--line); }
+.aside th:not(:first-child), .aside td:not(:first-child) { text-align: right; }
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.pager a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.1rem 1.4rem; background: var(--card); }
+.pager a:hover { border-color: var(--ink); }
+.pager .dir { display: block; font-size: var(--fs-s); }
+.pager .to { display: block; font-size: var(--fs-l); line-height: 1.2; }
+.pager .next { text-align: right; }
+footer.site { background: var(--foot); color: var(--foot-ink); }
+footer.site .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem;
+  padding-block: 2.25rem; }
+footer.site p { margin: 0; text-align: left; }
+footer.site .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+footer.site a { color: var(--foot-ink); text-decoration: none; }
+footer.site a:hover { text-decoration: underline; text-underline-offset: .25em; }
+footer.site a:focus-visible { outline-color: var(--foot-ink); }
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .aside { position: static; }
+}
+@media (max-width: 640px) {
+  :root { --fs-b: 1.0625rem; --fs-h3: 1.1875rem; --fs-m: 1.25rem; --fs-l: 1.4375rem; --fs-xl: 1.75rem; }
+  nav { gap: .25rem 1.1rem; }
+  .pager .next { text-align: left; }
+}
+</style>
+<style>body { margin: 0; } [hidden] { display: none !important; } img { max-width: 100%; }</style>
+</head>
+<body>
+<header class="topbar"><div class="container">
+<a class="brand" href="#overview">Tanay Pratap Singh</a>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#perfect-lap">The Perfect Lap</a><a href="#silicon-town-hall">Silicon Town Hall</a><a href="#jma">JMA Wireless</a><a href="#blog">Blog</a><a href="#video">Video</a></nav>
+</div></header>
+<main>
+<section id="overview" lang="en"><header class="hero"><div class="container"><h1>Results people can trust</h1><div class="lede">
+<p>I am finishing the M.S. in Applied Data Science at Syracuse University's School of Information Studies in December 2026. This portfolio shows how I met the program's six learning goals through three course projects: a Formula 1 pit stop model, an AI tool that lets city planners rehearse public outreach, and a dashboard I built for a cell tower equipment manufacturer.</p>
+</div><div class="actions"><a class="btn" href="#perfect-lap">See the projects</a><a class="btn ghost" href="#blog">Read the blog</a></div></div></header><div class="band"><div class="container"><h2>What I want you to take away</h2>
+<div class="takeaways">
+<p>I build data systems from raw data to a working application.</p>
+<p>I make results people can trust: I check how a model fails, not only how it scores.</p>
+<p>I treat privacy, fairness and correctness as design requirements.</p>
+<p>I connect technical work to real decisions, and I say plainly what a result does not prove.</p>
+</div>
+</div></div><div class="band alt"><div class="container"><h2>The three projects</h2>
+<div class="index">
+<p><strong>The Perfect Lap</strong> IST 707, Applied Machine Learning. A team model that predicts the lap on which a Formula 1 driver makes the first pit stop, to within 2.78 laps on average. Shows goals 2, 3, 5 and 6.</p>
+<p><strong>Silicon Town Hall</strong> IST 688, Building Human Centered AI Applications. An app I built where AI residents, created from real Census records, react to a draft policy so a planning team can rehearse public outreach. Tested against real public comments on Syracuse's I-81 project. Shows goals 1, 3, 4, 5 and 6.</p>
+<p><strong>JMA Wireless</strong> SCM 755, Lean Six Sigma. Standard measures and a Power BI dashboard for a manufacturer's two production lines, which showed the automated line was starved for parts rather than broken. Shows goals 1, 2, 3, 4 and 5.</p>
+</div>
+</div></div><div class="band"><div class="container"><h2>The six learning goals</h2>
+<div class="goals">
+<p><strong>1</strong> <strong>Collect, store, and access data.</strong> Getting data flowing and stored in a usable shape, with the tool the problem needs. At JMA I turned machine records that took more than 31 GB of memory into a 5 MB file.</p>
+<p><strong>2</strong> <strong>Create insight with the full data science life cycle.</strong> Taking a problem from a vague need to something a decision maker can act on, in sport, government and business.</p>
+<p><strong>3</strong> <strong>Apply visualization and predictive models.</strong> Building models and visuals that help people act, from a pit stop model to a dashboard a supervisor reads in seconds.</p>
+<p><strong>4</strong> <strong>Use programming languages such as R and Python.</strong> Python runs through all three projects, from machine learning to an AI application to a data pipeline.</p>
+<p><strong>5</strong> <strong>Communicate to a broad range of audiences.</strong> Explaining the same result to an engineer, an executive and a professor without changing what is true.</p>
+<p><strong>6</strong> <strong>Apply ethics.</strong> Removing personal details before any AI model sees them, checking for stereotypes, and labeling estimates and simulations as what they are.</p>
+</div>
+</div></div><div class="band alt"><div class="container"><h2>Which project shows which goal</h2>
+<div class="table"><table><thead><tr><th>Goal</th><th>The Perfect Lap</th><th>Silicon Town Hall</th><th>JMA Wireless</th></tr></thead><tbody><tr><td>1 Collect, store, access</td><td></td><td>Public PDFs, scanned pages, Census data</td><td>Four company systems, machine data pipeline</td></tr><tr><td>2 Full life cycle</td><td>Data to an app for race engineers</td><td>Policy upload to a planner report</td><td>Problem statement to recommendations</td></tr><tr><td>3 Models and visuals</td><td>Random Forest, SHAP</td><td>Search and scoring against real comments</td><td>Power BI dashboard</td></tr><tr><td>4 R and Python</td><td>Python</td><td>Python</td><td>Python</td></tr><tr><td>5 Communication</td><td>The final report I wrote</td><td>Planner report, live demo</td><td>Dashboard for leadership</td></tr><tr><td>6 Ethics</td><td>Honest limits</td><td>Privacy, stereotype review, labeled simulated</td><td>Savings stated as an estimate</td></tr></tbody></table></div></div></div></section>
+<section id="perfect-lap" lang="en"><header class="hero"><div class="container"><h1>The Perfect Lap</h1><p>IST 707 Applied Machine Learning, Fall 2025. A team of five.</p></div></header><div class="band"><div class="container">
+<div class="split">
+<div class="prose">
+<h2>The question</h2>
+<p>In Formula 1, the moment a driver stops for new tires can win or lose a race. We asked whether 20 years of race data could predict the lap of a driver's first pit stop.</p>
+<h2>What we did</h2>
+<p>We started from about 250,000 records across 13 linked tables and kept races from 2000 onward, more than 14,000 driver races. Many older races were missing their pit stop laps, and deleting them would have thrown away about 70 percent of the data, so the team trained a model to fill the gaps. We then compared four models.</p>
+<h2>What we found</h2>
+<p>The Random Forest missed the real pit lap by under three laps on average. An explanation method called SHAP showed that the shape of the race, its total laps, planned stops and starting positions, mattered more than which driver or team it was. Our instructor pointed out the bigger lesson: the model learned from every pit stop, good and bad, so predicting what teams usually do is not the same as finding the stop that wins.</p>
+<h2>My part</h2>
+<p>One teammate wrote most of the code and another built the app. I kept the team's work plan, organized the raw data tables at the start, and wrote the final report we submitted. After the course I published the project as a public repository and wrote it up for my portfolio.</p>
+</div>
+<div class="aside">
+<div class="table"><table><thead><tr><th>Model</th><th>Average miss (laps)</th><th>R²</th></tr></thead><tbody><tr><td>Random Forest</td><td>2.78</td><td>0.87</td></tr><tr><td>Extra Trees</td><td>3.12</td><td>0.84</td></tr><tr><td>Gradient Boosting</td><td>3.45</td><td>0.82</td></tr><tr><td>Decision Tree</td><td>4.89</td><td>0.71</td></tr></tbody></table></div>
+<h2>Goals it shows</h2>
+<p>2 (the full life cycle), 3 (prediction with explanation), 5 (the final report for race engineers), 6 (stating its limits honestly).</p>
+</div>
+</div></div></div><div class="band alt"><div class="container"><div class="pager"><a href="#overview"><span class="dir">Previous</span><span class="to">Overview</span></a><a class="next" href="#silicon-town-hall"><span class="dir">Next</span><span class="to">Silicon Town Hall</span></a></div></div></div></section>
+<section id="silicon-town-hall" lang="en"><header class="hero"><div class="container"><h1>Silicon Town Hall</h1><p>IST 688 Building Human Centered AI Applications, Fall 2026. A team of five.</p></div></header><div class="band"><div class="container">
+<div class="split">
+<div class="prose">
+<h2>The question</h2>
+<p>Syracuse is replacing the I-81 highway bridge through downtown, and the state published every public comment it received, sorted by topic. Could AI residents, built from real Census records, help a planning team hear concerns before a real meeting, and could we check them against what real people said?</p>
+<h2>What I built</h2>
+<p>A planning team uploads a draft policy. The app creates a small town of AI residents from Census records. Each resident reads the pages of the policy that affect them, talks with neighbors in simulated meetings, and writes a comment. The team gets a report of concerns by neighborhood and group, and a list of who to reach in person. I designed and built nearly all of it: the comment pipeline, the residents, the meetings, the scoring, the search system and the app.</p>
+<p>The search system finds the right page in a 1,363 page impact statement using both the words and an image of each page, so maps and tables can be found too.</p>
+<h2>What we found</h2>
+<p>The simulated meetings made things worse. In two test runs of 20 residents, comments written after a meeting covered fewer of the 13 topics real residents raised than comments written without one, and no resident in any meeting opposed the plan. The residents talked each other into agreement. The most reliable part of the report is the list of who to reach, because it comes from Census counts: it showed that one test town had no Hispanic resident, against 8.4 percent of adults in the area. All residents are simulated and the topic tags have not yet been checked by hand, which the app states on every page.</p>
+<h2>Built responsibly</h2>
+<p>Names, emails, phone numbers and addresses were removed from all 3,009 real comments before any AI model saw them. All 90 resident profiles were reviewed for stereotypes. The tool is a rehearsal for public outreach, never a replacement for listening to real people.</p>
+</div>
+<div class="aside">
+<div class="table"><table><thead><tr><th>Search setting</th><th>Right page in top 5</th></tr></thead><tbody><tr><td>Words only</td><td>33%</td></tr><tr><td>Words and page images, reranked</td><td>40%</td></tr><tr><td>Plus an AI vision check</td><td>47%</td></tr></tbody></table></div>
+<p>Measured on a 30 question test set.</p>
+<h2>Goals it shows</h2>
+<p>1 (public documents and Census data), 3 (search and scoring), 4 (Python), 5 (a report for planners and a live demo), 6 (privacy and honest framing).</p>
+</div>
+</div></div></div><div class="band alt"><div class="container"><div class="pager"><a href="#perfect-lap"><span class="dir">Previous</span><span class="to">The Perfect Lap</span></a><a class="next" href="#jma"><span class="dir">Next</span><span class="to">JMA Wireless</span></a></div></div></div></section>
+<section id="jma" lang="en"><header class="hero"><div class="container"><h1>JMA Wireless</h1><p>SCM 755 Lean Six Sigma, Spring 2026. A team of five, sponsored by JMA's Senior Vice President of Global Operations.</p></div></header><div class="band"><div class="container">
+<div class="split">
+<div class="prose">
+<h2>The question</h2>
+<p>JMA Wireless makes equipment for cell towers in Liverpool, New York. Its Jumper Department makes the same cable on two lines: a manual line and an automated cell. Leadership could not compare them, because the data lived in four systems and was assembled by hand into a weekly report that arrived days late.</p>
+<h2>What I did</h2>
+<p>The charter listed me as the team's data science lead, and a teammate led our coordination with JMA. I wrote the problem statement, then built the data and dashboard side. The automated cell logged every test as a deeply nested record, and two exports took more than 31 GB of memory in Power BI. My Python pipeline flattened them into a file under 5 MB. On top of it I built a Power BI dashboard comparing both lines on four agreed measures, with green, amber and red status and a one click refresh so JMA could keep it running after we left.</p>
+<h2>What we found</h2>
+<p>The automated cell ran 97.3 percent of the time but made only 46.3 percent of its weekly target, while the manual line made 139.7 percent to cover the gap. The machine was not the problem. What fed it was. We recommended a continuous supply of parts, a daily standup at the dashboard, and a realistic target with a ramp. We estimated the opportunity at about $355,000 a year, using an assumed margin per cable that JMA still has to confirm.</p>
+</div>
+<div class="aside">
+<div class="table"><table><thead><tr><th>Measure</th><th>Target</th><th>Manual line</th><th>Automated cell</th></tr></thead><tbody><tr><td>First time throughput</td><td>95%</td><td>87.9%</td><td>92.5%</td></tr><tr><td>Parts per labor hour</td><td>50</td><td>34.91</td><td>7.94</td></tr><tr><td>Uptime</td><td>85%</td><td>31.3%</td><td>97.3%</td></tr><tr><td>Schedule attainment</td><td>100%</td><td>139.7%</td><td>46.3%</td></tr></tbody></table></div>
+<p>February to April 2026, from the final project report.</p>
+<h2>Goals it shows</h2>
+<p>1 (four systems and a data pipeline), 2 (problem to recommendation), 3 (the dashboard), 4 (Python), 5 (a dashboard leadership reads in seconds).</p>
+</div>
+</div></div></div><div class="band alt"><div class="container"><div class="pager"><a href="#silicon-town-hall"><span class="dir">Previous</span><span class="to">Silicon Town Hall</span></a><a class="next" href="#blog"><span class="dir">Next</span><span class="to">Blog</span></a></div></div></div></section>
+<section id="blog" lang="en"><header class="hero"><div class="container"><h1>What Two Years of Data Science Taught Me About Being Trusted</h1><p>About 2,800 words on what the program taught me.</p></div></header><div class="band"><div class="container"><div class="split"><div class="prose"><p>I came to the Applied Data Science program at Syracuse University with a computer science degree and a fairly simple picture of the job. I finish it in December 2026 with a very different one. This post is my attempt to explain that change in plain language: what I expected, what each part of the program taught me, the three projects that taught me the most, the work I did outside class, and the moments that surprised me.</p>
+<h2 id="blog-1">What I expected</h2>
+<p>I thought a good data scientist was mostly someone who built models that scored well. If the accuracy was high and the error was low, the work was done. The hard part, I assumed, was the math and the code.</p>
+<p>That belief did not survive the program. Again and again, the hard part turned out to be something else: deciding what the question really was, agreeing on what a number meant, finding out where the data was wrong, and explaining a result to someone who had to act on it. The models mattered, but they were rarely where a project succeeded or failed.</p>
+<h2 id="blog-2">What I learned, one program goal at a time</h2>
+<p>The program sets six learning goals. Here is what each one came to mean for me.</p>
+<h3>1. Getting data and keeping it usable</h3>
+<p>The official goal is to collect, store, and access data using the right technologies. In practice this meant learning that data almost never arrives ready. At JMA Wireless, a manufacturer in Liverpool, New York, the automated production line saved every test as a deeply nested record. Two exports took more than 31 GB of memory when loaded straight into Power BI, which most laptops cannot even open. I wrote a Python pipeline that flattened those records into one row per test, and the result was under 5 MB. The lesson was that choosing the right shape for data is often worth more than choosing the right tool.</p>
+<h3>2. Taking a problem all the way to a decision</h3>
+<p>The second goal is to create insight using the full life cycle of a data science project. I learned that the life cycle starts before the data, with the question. In Silicon Town Hall, my first proposal scored 0 out of 5 because my professor could not see who would use it. The idea was the same when it was accepted. What changed was that I described it as a tool a city planning team would use, with a clear output: a report of concerns and a list of people to reach in person. The project only worked once it had a user.</p>
+<h3>3. Models and pictures that help people act</h3>
+<p>The third goal is to apply visualization and predictive models to support action. The Perfect Lap taught me the predictive half: our model could predict the lap on which a Formula 1 driver made a first pit stop to within about three laps on average. The JMA dashboard taught me the visual half: a supervisor walking past a screen should be able to read the state of two production lines in seconds, so we used green, amber and red against agreed targets rather than tables of numbers.</p>
+<h3>4. Writing the code</h3>
+<p>The fourth goal is to use languages like Python and R. Python ran through every project I am proud of. What changed was how I wrote it. In Silicon Town Hall every paid call to an AI model went through a hard cap on the number of calls and the dollars spent, and every result was saved to a file so that every number in the final report could be traced back to the run that produced it.</p>
+<h3>5. Explaining results to different audiences</h3>
+<p>The fifth goal is communicating insight to a broad range of people. I wrote the final report for The Perfect Lap, built a dashboard for engineers and executives at JMA, and presented Silicon Town Hall's planner report in a live demo. Each audience needed something different. Engineers wanted the definition behind every number. Executives wanted one color and one sentence. Professors wanted to know what the result did not prove.</p>
+<h3>6. Building responsibly</h3>
+<p>The sixth goal is ethics in how data and models are built and used. In Silicon Town Hall we worked with thousands of real public comments about a highway project. Names, emails, phone numbers and street addresses were removed before any text reached an AI model. Every simulated resident's profile was reviewed for stereotypes, and every page of the app says the residents are simulated. The most important ethical choice was framing: the tool is a rehearsal for real public outreach, never a replacement for listening to real people.</p>
+<h2 id="blog-3">Three projects</h2>
+<h3>The Perfect Lap (IST 707, Applied Machine Learning)</h3>
+<p>Formula 1 teams have to decide when a driver should stop for new tires, and the timing can win or lose a race. Our team of five set out to predict the lap of a driver's first pit stop from 20 years of race data: about 250,000 records across 13 linked tables, narrowed to more than 14,000 driver races.</p>
+<p>The data had a large hole. Pit stop laps were missing for many older races, and deleting those rows would have thrown away about 70 percent of the data. The team trained a model to fill the gaps instead. We then compared four tree based models. A Random Forest did best, missing the actual pit lap by 2.78 laps on average, and an explanation method called SHAP showed that the structure of the race, such as its total laps, the planned number of stops and the starting position, mattered more than which driver or team it was.</p>
+<p>I should be honest about my part. One teammate wrote most of the code, and another built the app. My contribution came mostly at the end: I kept the team's work plan and wrote the final report, turning everyone's notebooks into the document we submitted.</p>
+<p>The project's most valuable lesson came from our instructor's critique. Our model learned from every first pit stop, good and bad, so predicting what teams usually did is not the same as finding the stop that gives the best finish. I now ask what a target variable really represents before building anything on top of it.</p>
+<h3>Silicon Town Hall (IST 688, Building Human Centered AI Applications)</h3>
+<p>Syracuse is replacing the I-81 highway bridge that runs through downtown, and before deciding, the state collected public comments and published them, sorted by topic. That gave me something rare: a real public process with a real answer key.</p>
+<p>Silicon Town Hall lets a government team rehearse public outreach before it happens. The team uploads a draft policy. The app builds a small town of AI residents from real Census records, each resident reads the parts of the policy that affect their own life, they talk in simulated neighborhood meetings, and each one writes a comment. The team gets a report of which concerns come up, from which neighborhoods and groups, and who it should reach in person. For I-81, we could check that report against what real residents actually told the state.</p>
+<p>I designed and built nearly all of it: the pipeline that turned 3,632 pages of public comments into a clean answer key with personal details removed, the Census based residents, the meetings, the scoring, the app, and the search system. The search system is the part I am proudest of. It looks for the right page in a 1,363 page impact statement using both the words on the page and an image of the page, so maps and tables can be found too. On a 30 question test, the full search found the right page in its top five results for 47 percent of questions, against 33 percent for plain text search.</p>
+<p>The result I did not expect: the meetings made things worse. In two separate test runs of 20 simulated residents, the comments written after a meeting covered fewer of the 13 topics real residents raised than comments written without a meeting, and no resident in any meeting opposed the plan. The simulated residents talked each other into agreement. These are simulated people and provisional topic tags, and the app says so on every page, but the lesson is real. A feature that sounds like it adds realism can take it away, and we only saw it because we built the comparisons first.</p>
+<h3>JMA Wireless (SCM 755, Lean Six Sigma)</h3>
+<p>This was my one project with a real company and a real plant floor. JMA Wireless makes equipment for cell towers. Its Jumper Department runs two production lines for the same cable: a manual line staffed by operators, and an automated cell. Leadership could not compare them, because the data lived in four separate systems and was assembled by hand into a weekly report that arrived three to five days late.</p>
+<p>Our team of five worked with JMA's engineers through a full Lean Six Sigma cycle. The charter listed me as the team's data science lead, and a teammate led our coordination with JMA and our instructor. We agreed four measures with the company: parts per labor hour, uptime, first time throughput and schedule attainment, each with one formula, one target and one data source. I built the Python pipeline and the Power BI dashboard on top of them, with a one click refresh so JMA could keep it running after we left.</p>
+<p>The dashboard's first view changed the question. The automated cell was running 97.3 percent of the time but producing only 46.3 percent of its weekly target, while the manual line produced 139.7 percent of its target to make up the difference. The machine was not the problem. What fed the machine was. We recommended a continuous supply of parts to the cell, a daily standup in front of the dashboard, and a realistic target with a ramp. We estimated the opportunity at about $355,000 a year, a figure built on an assumed profit margin per cable that JMA still has to confirm.</p>
+<h2 id="blog-4">Work outside the classroom</h2>
+<p>Two pieces of outside work shaped me as much as any course.</p>
+<p>Since February 2026 I have been a research assistant on Gravity Spy at Syracuse. Gravity Spy is a citizen science project where volunteers classify glitches in data from LIGO, the observatory that detects gravitational waves. I built a classifier that learns from more than 276,000 volunteer classifications, and I learned the difference between a model that is right and a model that is confident. A model can be accurate and still badly overconfident, and for a project that relies on volunteers trusting its suggestions, that matters. Calibration work brought its expected calibration error down from 0.10 to 0.05.</p>
+<p>The second is afterlife, my own research project on retracted scientific papers. I combined four public registries of retractions and found 89,681 papers flagged by at least one. The registries that could have known about a retraction agreed only 51.5 percent of the time, and 68.9 percent of Retraction Watch records were edited after they first appeared. I deployed the system to AWS and Databricks and found six bugs that only appeared in deployment, which taught me more about real systems than any assignment did.</p>
+<h2 id="blog-5">The track I chose</h2>
+<p>The program asks every student to choose a track. I chose Big Data, which for me meant IST 718, Big Data Analytics, and IST 769, Advanced Big Data Management. I chose it because the projects I wanted to build kept running into the same wall: the data was too large, too fast or too messy for the tools I already knew. Three lessons from the track stayed with me.</p>
+<p>The first is that streaming data changes the design. When records arrive continuously, some arrive late, some arrive twice, and some never arrive at all. A system has to be built for that from the start, not patched afterward. I used that lesson outside class when I built a classifier for live astronomy alerts that streamed in through Kafka.</p>
+<p>The second is that every database fits a different shape of data. A graph database, a wide column store, a key value cache and a query engine over raw files each make some questions easy and others painful. Choosing a store is really choosing which questions will be cheap to ask. For my retraction research, the next step is a graph, because the interesting question is how a retracted paper's influence spreads through the papers that cite it.</p>
+<p>The third lesson surprised me most: learning the big tools taught me when not to use them. At JMA, the obvious move with 31 GB of machine data was a distributed system. The right move was to notice that the problem was the shape of the data, not its size, choose one row per test as the grain, and flatten it with a short Python script. Knowing what the heavy tools do made it easier to see that we did not need them.</p>
+<p>I would choose the track again. It gave me the vocabulary to reason about systems, and the confidence to keep them simple when simple is enough.</p>
+<h2 id="blog-6">My favorite class</h2>
+<p>My favorite class was IST 688. It was the class where I built something for a person rather than for a grade. The 0 out of 5 on my first proposal stung, but it was the most useful grade I received in the program, because it forced me to answer the question every project should start with: who will use this, and what will they do differently?</p>
+<h2 id="blog-7">The best part</h2>
+<p>The best part of the program was standing on the JMA plant floor, watching a connector being crimped and asking operators what frustrated them about the reports they received. No dataset could have told us that a wall screen near the supervisor's desk would matter more than any chart on it. That idea came from a shift supervisor, not from a requirements list.</p>
+<h2 id="blog-8">The biggest surprises</h2>
+<p>Three things surprised me.</p>
+<p>First, the hardest problem at JMA was not 31 GB of data. It was getting everyone to agree on what "uptime" meant. Until the definitions were settled, no amount of engineering could make the numbers comparable.</p>
+<p>Second, adding a simulated town meeting to Silicon Town Hall made the residents less realistic, not more. I had assumed that more realism in the method would mean more realism in the result.</p>
+<p>Third, the honest parts of my work were the parts people trusted most. Saying what a result did not prove, labeling a savings figure as an estimate, and writing down which of my teammates wrote which code all made the rest of the work more believable.</p>
+<h2 id="blog-9">If you are starting the program</h2>
+<p>If I could give one piece of advice to someone in their first semester, it would be to keep a record of what you actually did on every team project, while you are doing it. At the end of the program you will be asked what your contribution was, and memory is generous. Commit logs, work plans and emails are not. Writing this portfolio, I went back to those records and found that some of my old descriptions of my own work were wrong, in both directions: on one project I had claimed too much, and on another I had claimed too little. The records made both easy to fix.</p>
+<p>The second piece of advice is to look for a real user early. The projects where I learned the most all had one: race engineers, a city planning team, a supervisor on a plant floor. A real user turns vague goals into specific questions, and specific questions are the only kind data can answer.</p>
+<p>The third is to build the comparison before you believe the result. In Silicon Town Hall, the most important finding only appeared because I measured the simulated meetings against simpler versions with no meeting at all. Without that baseline, the meetings would have looked like a success.</p>
+<h2 id="blog-10">What I am taking with me</h2>
+<p>I came in believing the job was building models that score well. I am leaving believing the job is building results people can trust: data in the right shape, a clear question, a user who needs the answer, numbers that trace back to where they came from, and an honest account of the limits. The models still matter. They are just not the whole job.</p></div><aside class="aside toc"><p class="label">In this post</p><ol><li><button type="button" data-target="blog-1">What I expected</button></li><li><button type="button" data-target="blog-2">What I learned, one program goal at a time</button></li><li><button type="button" data-target="blog-3">Three projects</button></li><li><button type="button" data-target="blog-4">Work outside the classroom</button></li><li><button type="button" data-target="blog-5">The track I chose</button></li><li><button type="button" data-target="blog-6">My favorite class</button></li><li><button type="button" data-target="blog-7">The best part</button></li><li><button type="button" data-target="blog-8">The biggest surprises</button></li><li><button type="button" data-target="blog-9">If you are starting the program</button></li><li><button type="button" data-target="blog-10">What I am taking with me</button></li></ol></aside></div></div></div></section>
+<section id="video" lang="en"><header class="hero"><div class="container"><h1>Overall thoughts on the program</h1><p>About a minute and a half, on camera, on what the program taught me. The recording goes here; this is its script.</p></div></header><div class="band"><div class="container"><div class="split"><div class="prose script"><p>Just you on camera, talking. No slides and no screen. About 140 words a minute.</p>
+<p>Hi, I'm Tanay Pratap Singh, and I'm finishing the Applied Data Science master's at Syracuse University this December.</p>
+<p>When I started the program, I thought a good data scientist was someone who built models that scored well. If the accuracy was high, the job was done.</p>
+<p>That idea didn't last. In almost every project, the hard part was somewhere else. It was figuring out what the question really was. It was getting a room full of people to agree on what a number meant. It was finding out where the data was wrong before trusting anything built on it.</p>
+<p>The program also taught me to build for a real person. One of my proposals got a zero because no one could tell who would use it. That stung, but it was the most useful grade I got, because every project after it started with a user.</p>
+<p>And it taught me to be honest about limits. Saying clearly what a result does not prove turned out to make people trust the rest of the work more, not less.</p>
+<p>So I'm leaving with a different picture of the job. It's not just building models. It's building results that people can trust.</p>
+<p>Thanks for watching.</p></div><aside class="aside"><p class="label">About the video</p><p>A short reflection on how the program changed my idea of the job, from building models that score well to building results people can trust.</p></aside></div></div></div></section>
+</main>
+<footer class="site"><div class="container">
+<p>Tanay Pratap Singh. M.S. Applied Data Science, Syracuse University. IST 782 ePortfolio, Fall 2026.</p>
+<div class="links"><a href="https://github.com/TanayPratapSingh" target="_blank" rel="noopener">GitHub</a><a href="https://tanaypratapsingh.github.io" target="_blank" rel="noopener">Portfolio site</a><a href="https://www.linkedin.com/in/tanay-pratap-singh-8360681b0/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+<script>
+const ids = [...document.querySelectorAll('main > section')].map(s => s.id);
+function show() {
+  const want = location.hash.slice(1);
+  const id = ids.includes(want) ? want : 'overview';
+  document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== id; });
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+document.querySelectorAll('.toc button').forEach(b => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.target);
+  if (el) el.scrollIntoView({ block: 'start' });
+}));
+const targets = ['perfect-lap', 'silicon-town-hall', 'jma'];
+document.querySelectorAll('.index p').forEach((row, i) => {
+  if (!targets[i]) return;
+  row.setAttribute('role', 'link'); row.tabIndex = 0;
+  const go = () => { location.hash = targets[i]; };
+  row.addEventListener('click', go);
+  row.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+});
+window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
+show();
+</script>
+
+</body>
+</html>
